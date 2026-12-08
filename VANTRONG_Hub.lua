@@ -7,7 +7,6 @@ local Lighting = game:GetService("Lighting")
 local CONFIG_DIR = "VANTRONG_HUB"
 local KEY_FILE = CONFIG_DIR .. "/script_key.txt"
 local LAST_FILE = CONFIG_DIR .. "/loader_last.txt"
-local LANG_FILE = CONFIG_DIR .. "/language.txt"
 
 local ACCESS_KEY = "VANTRONGCRACKIOS"
 
@@ -81,132 +80,60 @@ local function ApplyKey(key)
 	WriteFile(KEY_FILE, key)
 end
 
-local LANG_OPTIONS = {
-	{ Code = "", Label = "Auto" },
-	{ Code = "en", Label = "English" },
-	{ Code = "zh", Label = "中文" },
-	{ Code = "es", Label = "Español" },
-	{ Code = "th", Label = "ไทย" },
-	{ Code = "vi", Label = "Tiếng Việt" },
+local VI = {
+	["Auto"] = "Mặc định",
+	["Leveling & all-in-one"] = "Cày cấp và đa năng",
+	["Auto dungeon"] = "Tự động phó bản",
+	["Kaitun to level 3000"] = "Kaitun đến cấp 3000",
+	["Kaitun V4 team farm"] = "Farm V4 theo đội",
+	["Kaitun to Godhuman"] = "Kaitun đến Godhuman",
+	["Server hop boss hunt"] = "Đổi máy chủ săn boss",
+	["Select script"] = "Chọn script",
+	["Language"] = "Ngôn ngữ",
+	["Key"] = "Key",
+	["Paste your key here"] = "Dán key của bạn vào đây",
+	["Get key"] = "Lấy key",
+	["Enter key to open menu"] = "Nhập key để vào menu",
+	["Wrong key. Try again"] = "Sai key. Nhập lại",
+	["Key accepted, opening menu…"] = "Key đúng, đang mở menu…",
+	["Copied"] = "Đã chép",
+	["Join our Discord"] = "Tham gia Discord",
+	["Link copied"] = "Đã sao chép liên kết",
+	["Launch"] = "Khởi chạy",
+	["Launch anyway"] = "Vẫn khởi chạy",
+	["Launching…"] = "Đang khởi chạy…",
+	["Checking key…"] = "Đang kiểm tra…",
+	["Checking your key…"] = "Đang kiểm tra key của bạn…",
+	["Your key is saved for server hops"] = "Key được lưu để dùng khi đổi máy chủ",
+	["Key link copied, open it in your browser"] = "Đã chép liên kết, hãy mở bằng trình duyệt",
+	["Clipboard not supported, link pasted into the box"] = "Không hỗ trợ clipboard, liên kết đã dán vào ô",
+	["Discord link copied, paste it in your browser"] = "Đã chép liên kết Discord, dán vào trình duyệt",
+	["Enter your key first"] = "Hãy nhập key trước",
+	["Select a script first"] = "Hãy chọn script trước",
+	["Key valid, %s"] = "Key hợp lệ, %s",
+	["lifetime key"] = "key vĩnh viễn",
+	["expires soon"] = "sắp hết hạn",
+	["expires in %dd %dh"] = "còn %d ngày %d giờ",
+	["expires in %dh %dm"] = "còn %d giờ %d phút",
+	["expires in %dm"] = "còn %d phút",
+	["Key server timed out. Click again to launch anyway"] = "Máy chủ key quá hạn. Bấm lại để vẫn khởi chạy",
+	["Could not reach the key server. Click again to launch anyway"] = "Không kết nối được máy chủ key. Bấm lại để vẫn chạy",
+	["Key check failed: %s"] = "Kiểm tra key thất bại: %s",
+	["Key expired. Click Get key for a new one"] = "Key hết hạn. Bấm Lấy key để nhận key mới",
+	["This key is blacklisted. Contact us on Discord"] = "Key bị cấm. Liên hệ chúng tôi trên Discord",
+	["Key is locked to another device. Reset HWID (Get key page or Discord bot)"] = "Key đã gắn máy khác. Reset HWID (trang lấy key hoặc bot Discord)",
+	["Key does not exist. Check it or get a new one"] = "Key không tồn tại. Kiểm tra lại hoặc lấy key mới",
+	["Invalid key format. Paste the full 32-character key"] = "Sai định dạng. Dán đủ key 32 ký tự",
+	["This script is unavailable right now. Report it on Discord"] = "Script tạm thời không dùng được. Báo trên Discord",
+	["Your executor is not supported by the key system"] = "Hệ thống key không hỗ trợ executor của bạn",
+	["Key check blocked by security. Try again"] = "Bị chặn vì bảo mật. Hãy thử lại",
+	["Your system clock is wrong. Sync it and try again"] = "Đồng hồ máy sai. Đồng bộ rồi thử lại",
+	["Key server error. Try again or launch anyway"] = "Lỗi máy chủ key. Thử lại hoặc vẫn khởi chạy",
+	["Failed to load %s. Re-run the loader."] = "Không tải được %s. Hãy chạy lại loader.",
 }
-
-local language = type(env.VANTRONG_Language) == "string" and env.VANTRONG_Language or ReadFile(LANG_FILE) or "vi"
-env.VANTRONG_Language = language ~= "" and language or nil
-
-local ZH = {
-	["Auto"] = "默认",
-	["Leveling & all-in-one"] = "练级与全功能",
-	["Auto dungeon"] = "自动地牢",
-	["Kaitun to level 3000"] = "开荒到 3000 级",
-	["Kaitun V4 team farm"] = "V4 三人队伍挂机",
-	["Kaitun to Godhuman"] = "开荒到神人拳",
-	["Server hop boss hunt"] = "换服打 Boss",
-	["Select script"] = "选择脚本",
-	["Language"] = "语言",
-	["Key"] = "卡密",
-	["Paste your key here"] = "在这里粘贴卡密",
-	["Get key"] = "获取卡密",
-	["Enter key to open menu"] = "输入卡密进入菜单",
-	["Wrong key. Try again"] = "卡密错误，请重试",
-	["Key accepted, opening menu…"] = "卡密正确，正在打开菜单…",
-	["Copied"] = "已复制",
-	["Join our Discord"] = "加入 Discord",
-	["Link copied"] = "链接已复制",
-	["Launch"] = "启动",
-	["Launch anyway"] = "仍然启动",
-	["Launching…"] = "启动中…",
-	["Checking key…"] = "检查中…",
-	["Checking your key…"] = "正在检查卡密…",
-	["Your key is saved for server hops"] = "卡密会保存，换服后无需重填",
-	["Key link copied, open it in your browser"] = "卡密链接已复制，请在浏览器打开",
-	["Clipboard not supported, link pasted into the box"] = "不支持剪贴板，链接已填入输入框",
-	["Discord link copied, paste it in your browser"] = "Discord 链接已复制，请粘贴到浏览器",
-	["Enter your key first"] = "请先填写卡密",
-	["Select a script first"] = "请先选择脚本",
-	["Key valid, %s"] = "卡密有效，%s",
-	["lifetime key"] = "永久卡密",
-	["expires soon"] = "即将过期",
-	["expires in %dd %dh"] = "剩余 %d 天 %d 小时",
-	["expires in %dh %dm"] = "剩余 %d 小时 %d 分",
-	["expires in %dm"] = "剩余 %d 分钟",
-	["Key server timed out. Click again to launch anyway"] = "卡密服务器超时，再点一次仍然启动",
-	["Could not reach the key server. Click again to launch anyway"] = "连不上卡密服务器，再点一次仍然启动",
-	["Key check failed: %s"] = "卡密检查失败: %s",
-	["Key expired. Click Get key for a new one"] = "卡密已过期，点「获取卡密」换一个",
-	["This key is blacklisted. Contact us on Discord"] = "该卡密已被拉黑，请到 Discord 联系我们",
-	["Key is locked to another device. Reset HWID (Get key page or Discord bot)"] = "卡密已绑定其他设备，请重置 HWID（获取卡密页面或 Discord 机器人）",
-	["Key does not exist. Check it or get a new one"] = "卡密不存在，请检查或重新获取",
-	["Invalid key format. Paste the full 32-character key"] = "卡密格式错误，请粘贴完整的 32 位卡密",
-	["This script is unavailable right now. Report it on Discord"] = "该脚本暂时不可用，请到 Discord 反馈",
-	["Your executor is not supported by the key system"] = "卡密系统不支持你的执行器",
-	["Key check blocked by security. Try again"] = "卡密检查被安全机制拦截，请重试",
-	["Your system clock is wrong. Sync it and try again"] = "系统时间不准，请同步后重试",
-	["Key server error. Try again or launch anyway"] = "卡密服务器出错，请重试或仍然启动",
-	["Failed to load %s. Re-run the loader."] = "%s 加载失败，请重新执行加载器",
-}
-
-local XL = {
-	["Auto"] = { "Auto", "อัตโนมัติ", "Mặc định" },
-	["Leveling & all-in-one"] = { "Subir nivel y todo en uno", "ฟาร์มเลเวลและครบทุกฟังก์ชัน", "Cày cấp và đa năng" },
-	["Auto dungeon"] = { "Mazmorra automática", "ดันเจี้ยนอัตโนมัติ", "Tự động phó bản" },
-	["Kaitun to level 3000"] = { "Kaitun hasta nivel 3000", "ไคตุนถึงเลเวล 3000", "Kaitun đến cấp 3000" },
-	["Kaitun V4 team farm"] = { "Farm V4 en equipo", "ฟาร์ม V4 แบบทีม", "Farm V4 theo đội" },
-	["Kaitun to Godhuman"] = { "Kaitun hasta Godhuman", "ไคตุนจนได้ Godhuman", "Kaitun đến Godhuman" },
-	["Server hop boss hunt"] = { "Cambiar de servidor para cazar jefes", "ย้ายเซิร์ฟล่าบอส", "Đổi máy chủ săn boss" },
-	["Select script"] = { "Elige un script", "เลือกสคริปต์", "Chọn script" },
-	["Language"] = { "Idioma", "ภาษา", "Ngôn ngữ" },
-	["Key"] = { "Clave", "คีย์", "Key" },
-	["Paste your key here"] = { "Pega tu clave aquí", "วางคีย์ของคุณที่นี่", "Dán key của bạn vào đây" },
-	["Get key"] = { "Obtener", "รับคีย์", "Lấy key" },
-	["Enter key to open menu"] = { "Introduce la clave para abrir el menú", "ใส่คีย์เพื่อเข้าสู่เมนู", "Nhập key để vào menu" },
-	["Wrong key. Try again"] = { "Clave incorrecta. Inténtalo de nuevo", "คีย์ไม่ถูกต้อง ลองอีกครั้ง", "Sai key. Nhập lại" },
-	["Key accepted, opening menu…"] = { "Clave aceptada, abriendo menú…", "คีย์ถูกต้อง กำลังเปิดเมนู…", "Key đúng, đang mở menu…" },
-	["Copied"] = { "Copiado", "คัดลอกแล้ว", "Đã chép" },
-	["Join our Discord"] = { "Únete a nuestro Discord", "เข้าร่วม Discord ของเรา", "Tham gia Discord" },
-	["Link copied"] = { "Enlace copiado", "คัดลอกลิงก์แล้ว", "Đã sao chép liên kết" },
-	["Launch"] = { "Iniciar", "เริ่ม", "Khởi chạy" },
-	["Launch anyway"] = { "Iniciar de todos modos", "เริ่มต่อไป", "Vẫn khởi chạy" },
-	["Launching…"] = { "Iniciando…", "กำลังเริ่ม…", "Đang khởi chạy…" },
-	["Checking key…"] = { "Comprobando…", "กำลังตรวจ…", "Đang kiểm tra…" },
-	["Checking your key…"] = { "Comprobando tu clave…", "กำลังตรวจสอบคีย์ของคุณ…", "Đang kiểm tra key của bạn…" },
-	["Your key is saved for server hops"] = { "Tu clave se guarda al cambiar de servidor", "คีย์จะถูกบันทึกไว้ใช้ตอนย้ายเซิร์ฟ", "Key được lưu để dùng khi đổi máy chủ" },
-	["Key link copied, open it in your browser"] = { "Enlace copiado, ábrelo en tu navegador", "คัดลอกลิงก์คีย์แล้ว เปิดในเบราว์เซอร์", "Đã chép liên kết, hãy mở bằng trình duyệt" },
-	["Clipboard not supported, link pasted into the box"] = { "Sin portapapeles, el enlace está en la casilla", "ไม่รองรับคลิปบอร์ด ลิงก์ถูกใส่ในช่องแล้ว", "Không hỗ trợ clipboard, liên kết đã dán vào ô" },
-	["Discord link copied, paste it in your browser"] = { "Enlace de Discord copiado, pégalo en tu navegador", "คัดลอกลิงก์ Discord แล้ว วางในเบราว์เซอร์", "Đã chép liên kết Discord, dán vào trình duyệt" },
-	["Enter your key first"] = { "Primero introduce tu clave", "กรุณาใส่คีย์ก่อน", "Hãy nhập key trước" },
-	["Select a script first"] = { "Primero elige un script", "กรุณาเลือกสคริปต์ก่อน", "Hãy chọn script trước" },
-	["Key valid, %s"] = { "Clave válida, %s", "คีย์ใช้ได้ %s", "Key hợp lệ, %s" },
-	["lifetime key"] = { "clave de por vida", "คีย์ถาวร", "key vĩnh viễn" },
-	["expires soon"] = { "caduca pronto", "ใกล้หมดอายุ", "sắp hết hạn" },
-	["expires in %dd %dh"] = { "caduca en %dd %dh", "หมดอายุใน %d วัน %d ชม.", "còn %d ngày %d giờ" },
-	["expires in %dh %dm"] = { "caduca en %dh %dm", "หมดอายุใน %d ชม. %d นาที", "còn %d giờ %d phút" },
-	["expires in %dm"] = { "caduca en %dm", "หมดอายุใน %d นาที", "còn %d phút" },
-	["Key server timed out. Click again to launch anyway"] = { "El servidor de claves no responde. Pulsa otra vez para iniciar", "เซิร์ฟเวอร์คีย์หมดเวลา กดอีกครั้งเพื่อเริ่มต่อ", "Máy chủ key quá hạn. Bấm lại để vẫn khởi chạy" },
-	["Could not reach the key server. Click again to launch anyway"] = { "No se pudo conectar. Pulsa otra vez para iniciar", "ติดต่อเซิร์ฟเวอร์คีย์ไม่ได้ กดอีกครั้งเพื่อเริ่มต่อ", "Không kết nối được máy chủ key. Bấm lại để vẫn chạy" },
-	["Key check failed: %s"] = { "Error al comprobar la clave: %s", "ตรวจสอบคีย์ไม่สำเร็จ: %s", "Kiểm tra key thất bại: %s" },
-	["Key expired. Click Get key for a new one"] = { "Clave caducada. Pulsa Obtener para otra", "คีย์หมดอายุ กดรับคีย์เพื่อรับใหม่", "Key hết hạn. Bấm Lấy key để nhận key mới" },
-	["This key is blacklisted. Contact us on Discord"] = { "Clave bloqueada. Contáctanos en Discord", "คีย์นี้ถูกแบน ติดต่อเราใน Discord", "Key bị cấm. Liên hệ chúng tôi trên Discord" },
-	["Key is locked to another device. Reset HWID (Get key page or Discord bot)"] = { "Clave ligada a otro equipo. Reinicia el HWID (web o bot de Discord)", "คีย์ผูกกับเครื่องอื่น รีเซ็ต HWID (หน้ารับคีย์หรือบอท Discord)", "Key đã gắn máy khác. Reset HWID (trang lấy key hoặc bot Discord)" },
-	["Key does not exist. Check it or get a new one"] = { "La clave no existe. Revísala u obtén otra", "ไม่มีคีย์นี้ ตรวจสอบหรือรับใหม่", "Key không tồn tại. Kiểm tra lại hoặc lấy key mới" },
-	["Invalid key format. Paste the full 32-character key"] = { "Formato inválido. Pega la clave completa de 32 caracteres", "รูปแบบคีย์ผิด วางคีย์ให้ครบ 32 ตัว", "Sai định dạng. Dán đủ key 32 ký tự" },
-	["This script is unavailable right now. Report it on Discord"] = { "Script no disponible ahora. Avísanos en Discord", "สคริปต์นี้ใช้ไม่ได้ชั่วคราว แจ้งใน Discord", "Script tạm thời không dùng được. Báo trên Discord" },
-	["Your executor is not supported by the key system"] = { "El sistema de claves no admite tu ejecutor", "ระบบคีย์ไม่รองรับตัวรันของคุณ", "Hệ thống key không hỗ trợ executor của bạn" },
-	["Key check blocked by security. Try again"] = { "Comprobación bloqueada por seguridad. Reintenta", "การตรวจคีย์ถูกบล็อกเพื่อความปลอดภัย ลองใหม่", "Bị chặn vì bảo mật. Hãy thử lại" },
-	["Your system clock is wrong. Sync it and try again"] = { "El reloj del sistema está mal. Sincronízalo y reintenta", "เวลาเครื่องไม่ตรง ซิงค์แล้วลองใหม่", "Đồng hồ máy sai. Đồng bộ rồi thử lại" },
-	["Key server error. Try again or launch anyway"] = { "Error del servidor de claves. Reintenta o inicia igualmente", "เซิร์ฟเวอร์คีย์ผิดพลาด ลองใหม่หรือเริ่มต่อ", "Lỗi máy chủ key. Thử lại hoặc vẫn khởi chạy" },
-	["Failed to load %s. Re-run the loader."] = { "No se pudo cargar %s. Ejecuta el cargador otra vez.", "โหลด %s ไม่สำเร็จ รันตัวโหลดอีกครั้ง", "Không tải được %s. Hãy chạy lại loader." },
-}
-
-local XL_COLUMN = { es = 1, th = 2, vi = 3 }
 
 local function Tr(text, ...)
-	local out
-	if language == "zh" then
-		out = ZH[text]
-	elseif XL_COLUMN[language] and XL[text] then
-		out = XL[text][XL_COLUMN[language]]
-	end
-	out = out or text
+	local out = VI[text] or text
 	if select("#", ...) > 0 then out = out:format(...) end
 	return out
 end
@@ -223,13 +150,6 @@ local function Say(obj, text, ...)
 	local entry = { Prop = "Text", Text = text, Args = { ... } }
 	localized[obj] = entry
 	Render(obj, entry)
-end
-
-local function SetLanguage(code)
-	language = code
-	env.VANTRONG_Language = code ~= "" and code or nil
-	WriteFile(LANG_FILE, code)
-	for obj, entry in pairs(localized) do Render(obj, entry) end
 end
 
 local function KeyOk(key)
@@ -391,9 +311,7 @@ local LIST_LABEL_Y = PAD + BANNER_H + 16
 local LIST_Y = LIST_LABEL_Y + 22
 local ROW_H, ROW_GAP = 46, 4
 local LIST_H = #SCRIPTS * ROW_H + (#SCRIPTS - 1) * ROW_GAP
-local LANG_Y = LIST_Y + LIST_H + 12
-local LANG_H = 60
-local KEY_Y = LANG_Y + 18 + LANG_H + 14
+local KEY_Y = LIST_Y + LIST_H + 12
 local DISCORD_Y = KEY_Y + 22 + 40 + 10
 local STATUS_Y = DISCORD_Y + 38 + 8
 local RUN_Y = STATUS_Y + 38
@@ -663,59 +581,6 @@ for i, s in ipairs(SCRIPTS) do
 	btn.MouseLeave:Connect(function()
 		if selected ~= s.Id then Paint(row, false, false, 0.2) end
 	end)
-end
-
-do
-	SectionLabel("Language", LANG_Y)
-
-	local track = New("Frame", {
-		Size = UDim2.new(1, -PAD * 2, 0, LANG_H),
-		Position = UDim2.fromOffset(PAD, LANG_Y + 18),
-		BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.55,
-		Parent = panel,
-	}, { Corner(10) })
-
-	local segments = {}
-	local function PaintSegments(t)
-		for code, seg in pairs(segments) do
-			local on = code == language
-			Set(seg.Btn, t, { BackgroundTransparency = on and 0.86 or 1 })
-			Set(seg.Label, t, { TextColor3 = on and WHITE or C.Sub })
-		end
-	end
-
-	for i, option in ipairs(LANG_OPTIONS) do
-		local column, line = (i - 1) % 3, math.floor((i - 1) / 3)
-		local btn = New("TextButton", {
-			Size = UDim2.new(1 / 3, -4, 0.5, -4),
-			Position = UDim2.new(column / 3, 3 - column, line * 0.5, 3 - line * 2),
-			BackgroundColor3 = WHITE,
-			BackgroundTransparency = 1,
-			Text = "",
-			AutoButtonColor = false,
-			Parent = track,
-		}, { Corner(8) })
-		local text = Text({
-			Size = UDim2.fromScale(1, 1),
-			Weight = "SemiBold",
-			TextSize = 13,
-			TextColor3 = C.Sub,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			Parent = btn,
-		})
-		if option.Code == "" then
-			Say(text, option.Label)
-		else
-			text.Text = option.Label
-		end
-		segments[option.Code] = { Btn = btn, Label = text }
-		btn.MouseButton1Click:Connect(function()
-			SetLanguage(option.Code)
-			PaintSegments(0.18)
-		end)
-	end
-	PaintSegments(0)
 end
 
 SectionLabel("Key", KEY_Y)
